@@ -60,3 +60,20 @@ The project will contain:
 * Test evidence
 * Test execution results
 * Test summary report
+
+## Testing Tools and Techniques
+
+### Tools
+- Google Chrome
+- Visual Studio Code
+- Git
+- GitHub
+- Markdown
+
+### Testing Techniques
+- Positive Testing
+- Negative Testing
+- Boundary Value Analysis
+- Equivalence Partitioning
+- Exploratory Testing
+- Risk-Based Testing
