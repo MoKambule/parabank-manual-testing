@@ -12,9 +12,9 @@ Preconditions	| Customer is registered and has a valid username and password|
 Test Data       | A valid registered username and password |
 Test Steps      | 1. Open the ParaBank application. 2. Enter the valid username. 3. Enter the valid password. 4. Click Log In.|
 Expected Result | The customer is successfully authenticated and redirected to their account area.|
-Actual Result   | Not executed
-Status          | Not Run
-Evidence        | Not captured
+Actual Result   | After registering a customer, logging out, and attempting to log in again with the registered credentials, the application displays: "An internal error has occurred and has been logged."
+Status          | Fail
+Evidence        | [View login evidence](../evidence/screenshots/TC001_Login_Internal_Error.png)
 
 ## TC002 — Login with Invalid Username, linked to TS002.
 
@@ -28,8 +28,8 @@ Preconditions	 | ParaBank login page is accessible |
 Test Data	     | Invalid username and a password |
 Test Steps	     | 1. Open the ParaBank application. 2. Enter an invalid username. 3. Enter a password. 4. Click Log In. |
 Expected Result	 | Login is unsuccessful. The application displays an appropriate error message and does not grant access to an account. |
-Actual Result	 | Not executed |
-Status	         | Not Run |
+Actual Result	 | Submitting a non-existent username redirects to an error page displaying: "An internal error has occurred and has been logged."|
+Status	         | failed |
 Evidence	     | Not captured |
 
 ## TC003 — Login with Invalid Password
@@ -43,8 +43,8 @@ Preconditions  | A valid registered username is available |
 Test Data	   | Valid username, invalid password |
 Test Steps	   | 1. Open ParaBank. 2. Enter a valid username. 3. Enter an incorrect password. 4. Click Log In. |
 Expected Result| Login is rejected and an appropriate error message is displayed.|
-Actual Result  | Not executed |
-Status         | Not Run |
+Actual Result  |Submitting a dummy passwordredirects to an error page displaying: "An internal error has occurred and has been logged." |
+Status         | Fail |
 Evidence       | Not captured |
 
 ##TC004 — Login with Empty Username
@@ -58,8 +58,8 @@ Preconditions  | Login page is accessible
 Test Data	   | Empty username, valid password
 Test Steps	   | 1. Open ParaBank. 2. Leave username empty. 3. Enter a password. 4. Click Log In.
 Expected Result| Login is rejected and access is not granted.
-Actual Result  | Not executed
-Status	       | Not Run
+Actual Result  | Submitting the login form with an empty username displays: "An internal error has occurred and has been logged."
+Status	       | Fail
 Evidence	   |Not captured
 
 ##TC005 — Login with Empty Password
@@ -73,8 +73,8 @@ Preconditions  | Login page is accessible
 Test Data	   | Valid username, empty password
 Test Steps	   | 1. Open ParaBank. 2. Enter a valid username. 3. Leave password empty. 4. Click Log In.
 Expected Result| Login is rejected and access is not granted.
-Actual Result  | Not executed
-Status	       | Not Run
+Actual Result  | Submitting the login form with a dummy password displays: "An internal error has occurred and has been logged."
+Status	       | fail
 Evidence	   | Not captured
 
 ##TC006 — Login with Both Fields Empty
@@ -88,8 +88,8 @@ Preconditionsm | Login page is accessible
 Test Data	   | Empty username and password
 Test Steps	   | 1. Open ParaBank. 2. Leave both fields empty. 3. Click Log In.
 Expected Result| Login is rejected and access is not granted.
-Actual Result  | Not executed
-Status	       | Not Run
+Actual Result  | Submitting the login form with an empty username and a dummy password displays: "An internal error has occurred and has been logged."
+Status	       | fail
 Evidence	   | Not captured
 
 ##TC007 — Successful Logout
@@ -103,8 +103,8 @@ Preconditions  | Customer is logged in
 Test Data	   | Active customer session
 Test Steps	   | 1. Click Log Out.
 Expected Result| Customer is logged out and returned to the login page.
-Actual Result  | Not executed
-Status	       | Not Run
+Actual Result  | Clicking Log Out successfully ended the customer session and returned the user to the login page.
+Status	       | Passed
 Evidence	   | Not captured
 
 **Registration**
@@ -119,9 +119,9 @@ Preconditions  | Registration page is accessible; a unique username is available
 Test Data	   | Valid customer information and matching passwords
 Test Steps	   | 1. Open registration. 2. Complete all required fields. 3. Enter matching passwords. 4. Submit registration.
 Expected Result| Customer registration succeeds and the application confirms or provides access to the new account.
-Actual Result  | Not executed
-Status	       | Not Run
-Evidence	   | Not captured
+Actual Result  | Customer registration completed successfully. ParaBank automatically logged the customer in after registration.
+Status	       | Pass
+Evidence	   | [TC008_Registration_Success.png](../evidence/screenshots/TC008_Registration_Success.png)
 
 ##TC009 — Registration with Missing Required Fields
 
@@ -134,9 +134,9 @@ Preconditions  | Registration page is accessible
 Test Data	   | Registration form with one or more required fields empty
 Test Steps	   | 1. Open registration. 2. Leave a required field empty. 3. Complete the other fields. 4. Submit the form.
 Expected Result| Registration is rejected or the missing information is identified.
-Actual Result  | Not executed
-Status	       | Not Run
-Evidence	   | Not captured
+Actual Result  | Submitting the registration form with the SSN field empty displays the validation message "Social Security Number is required." Registration is not completed.
+Status	       | Pass
+Evidence	   | [View missing SSN evidence](../evidence/screenshots/TC009_Missing_SSN_Validation.png)
 
 ## TC010 — Registration with Mismatched Passwords
 
@@ -149,9 +149,9 @@ Preconditions  | Registration page is accessible
 Test Data	   | Valid registration information with different password and confirmation values
 Test Steps	   | 1. Open registration. 2. Complete the required fields. 3. Enter different values in the password fields. 4. Submit the form.
 Expected Result| Registration is rejected and the password mismatch is identified.
-Actual Result  | Not executed
-Status	       | Not Run
-Evidence	   | Not captured
+Actual Result  | Submitting the registration form with different values in the Password and Confirm fields displays the validation message "Passwords did not match."
+Status	       | pass
+Evidence	   | [View password mismatch evidence](../evidence/screenshots/TC010_Password_Mismatch_Validation.png)
 
 ##TC011 — Registration with Existing Username
 
