@@ -164,8 +164,8 @@ Preconditions  | A registered username already exists
 Test Data	   | Existing username and otherwise valid registration information
 Test Steps	   | 1. Open registration. 2. Enter the existing username. 3. Complete the remaining required fields. 4. Submit the form.
 Expected Result| Duplicate registration is rejected and an appropriate message is displayed.
-Actual Result  | Not executed
-Status	       | Not Run
+Actual Result  | Submitting the registration form using an existing username displays an error page stating: "An internal error has occurred and has been logged."
+Status	       | Fail
 Evidence	   | Not captured
 
 **Account Management**
@@ -180,9 +180,9 @@ Preconditions  | Customer is logged in and has an account
 Test Data	   | Registered customer account
 Test Steps	   | 1. Log in. 2. Open Accounts Overview.
 Expected Result| The customer's available accounts and displayed account information are shown.
-Actual Result  | Not executed
-Status	       | Not Run
-Evidence	   | Not captured
+Actual Result  | The Accounts Overview page loaded successfully after registration and automatic login. The customer's account information and balance were displayed.
+Status	       | Pass
+Evidence	   | [View account overview evidence](../evidence/screenshots/TC012_Account_Overview_Success.png)
 
 ##TC013 — Open a New Account
 
